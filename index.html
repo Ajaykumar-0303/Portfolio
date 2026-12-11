@@ -99,6 +99,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);fl
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
 .pj{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pj[hidden]{display:none}
 .pj.feat{grid-column:1/-1;background:var(--deep);color:#eef6f4;border:0;padding:clamp(22px,3vw,34px)}
 .pj.feat .who,.pj.feat li{color:#c4dad7}.pj.feat .tag{background:#ffffff1a;color:#fff}
 .pj.feat h3{font-size:clamp(21px,2.4vw,27px)}
@@ -223,7 +224,14 @@ footer a{color:#e8f3f1}
 
 <section class="band" id="skills" style="background:var(--panel)"><div class="wrap">
   <h2>Skills</h2>
-  <div class="skills" id="skillList"></div>
+  <div class="skills" id="skillList">
+    <div class="srow"><h3>GE Smallworld</h3><div class="chips"><span class="chip">Electric Office</span><span class="chip">EO Web</span><span class="chip">PNI</span><span class="chip">GSS</span><span class="chip">Design Manager</span><span class="chip">Job Server and STM</span><span class="chip">Data modelling</span><span class="chip">State models and quality routines</span><span class="chip">Smallworld administration</span></div></div>
+    <div class="srow"><h3>Programming</h3><div class="chips"><span class="chip">Magik</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">HTML and CSS</span><span class="chip">SQL</span></div></div>
+    <div class="srow"><h3>Data and migration</h3><div class="chips"><span class="chip">FME</span><span class="chip">PostgreSQL</span><span class="chip">VMDS</span></div></div>
+    <div class="srow"><h3>GIS platforms</h3><div class="chips"><span class="chip">ArcGIS</span><span class="chip">QGIS</span><span class="chip">Google Earth Engine</span><span class="chip">ERDAS Imagine</span></div></div>
+    <div class="srow"><h3>Cloud and containers</h3><div class="chips"><span class="chip">Docker basics</span><span class="chip">Kubernetes basics</span></div></div>
+    <div class="srow"><h3>Ways of working</h3><div class="chips"><span class="chip">Agile</span></div></div>
+  </div>
 </div></section>
 
 <section class="band" id="experience"><div class="wrap">
@@ -238,7 +246,18 @@ footer a{color:#e8f3f1}
 <section class="band" id="projects" style="background:var(--panel)"><div class="wrap">
   <h2>Projects</h2>
     <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid">
+    <article class="pj" data-cat="electric web"><div class="tags"><span class="tag e">Electric</span><span class="tag ">Web</span></div><h3>Electric Office Web upgrade, 4.x to 5.x</h3><div class="who">GED · electric utility</div><details><summary>What I did</summary><ul><li>Set up Smallworld GNM Electric Office Web for a data model upgrade from version 4.x to 5.x.</li><li>Brought GED's custom tools into the web app and built custom redlining and task management.</li><li>Enhanced the sketching table: approval, acceptance and rejection notifications, link sharing on rejection, clear sketch, undo and redo, and built-in approver details.</li><li>Added SAP consumer validation when a sketch is submitted.</li><li>Built a broadcasting tool that messages all active web users.</li><li>Added tooltips when hovering over electrical objects, and a measurement tool.</li><li>Built a circuit-based tracing report and a consumer-mapped summary tool on the web.</li></ul></details><div class="stack">EO Web · Magik · JavaScript · SAP integration</div></article>
+    <article class="pj" data-cat="electric"><div class="tags"><span class="tag e">Electric</span></div><h3>GNM Electric 5.3.6 data model</h3><div class="who">CPDL · power distribution utility</div><details><summary>What I did</summary><ul><li>Implemented the GNM Electric v5.3.6 data model for the client's requirements.</li><li>Set up a Windows server with a new database, loaded data and integrated custom products.</li><li>Configured Job Server and STM Server for data capture.</li><li>Worked on state models, quality routines, collections, translations, layouts and annotations.</li><li>Set up user authorisation and new unit types.</li></ul></details><div class="stack">Electric Office · Magik · VMDS</div></article>
+    <article class="pj" data-cat="telecom migration"><div class="tags"><span class="tag t">Telecom</span><span class="tag ">Migration</span></div><h3>PNI data migration importers</h3><div class="who">MTN, via Kropmann · telecom</div><details><summary>What I did</summary><ul><li>Built a Shapefile importer that loads PNI data into Smallworld with location and data checks.</li><li>Built an Excel importer that reads and validates each column before loading.</li><li>Handled administration: case changes, dynamic enumerators and specifications.</li></ul></details><div class="stack">PNI · Magik</div></article>
+    <article class="pj" data-cat="telecom"><div class="tags"><span class="tag t">Telecom</span></div><h3>Airtel AOGIS</h3><div class="who">Airtel, via IBM · telecom</div><details><summary>What I did</summary><ul><li>Wrote Magik scripts to fix recurring network data issues: low-level connectivity, RME templates, bad catalogue entries, duplicate underground routes and routes that are not continuous.</li></ul></details><div class="stack">PNI · Magik</div></article>
+    <article class="pj" data-cat="electric"><div class="tags"><span class="tag e">Electric</span></div><h3>NTL data export</h3><div class="who">TNB (Tenaga Nasional Berhad), Malaysia · electric utility</div><details><summary>What I did</summary><ul><li>Designed a module that exports non-technical loss (NTL) data based on input files.</li><li>Identifies, processes and exports the right datasets from predefined configurations, speeding up extraction.</li></ul></details><div class="stack">Electric Office · Magik</div></article>
+    <article class="pj" data-cat="electric"><div class="tags"><span class="tag e">Electric</span></div><h3>Advanced metering interface</h3><div class="who">TNB (Tenaga Nasional Berhad), Malaysia · electric utility</div><details><summary>What I did</summary><ul><li>Redesigned and extended the Smallworld GUI to meet the client's advanced metering requirements.</li><li>Made the tools easier to use and more accessible for operators.</li></ul></details><div class="stack">Magik · Smallworld GUI</div></article>
+    <article class="pj feat" data-cat="migration electric" data-feat><div class="tags"><span class="tag ">Migration</span><span class="tag e">Electric</span></div><h3>Smallworld to ArcGIS migration product</h3><div class="who">RedPlanet in-house product</div><ul><li>Built the migration engine and GUI that move electric utility data from GE Smallworld to Esri ArcGIS.</li><li>Used FME for transformation and PostgreSQL for staging, automating the process and cutting manual rework.</li><li>Kept data accurate across both systems so utilities can run them side by side or switch over.</li></ul><div class="stack">Magik · FME · PostgreSQL · ArcGIS</div></article>
+    <article class="pj" data-cat="research"><div class="tags"><span class="tag ">Academic</span></div><h3>Drought prediction with ARIMA</h3><div class="who">M.Tech project · University of Madras · 2022–23</div><details><summary>What I did</summary><ul><li>Built a model that predicts drought events from historical rainfall data using ARIMA forecasting.</li><li>Case study of Vellore district for early warning systems.</li></ul></details><div class="stack">Python · ERDAS Imagine · ArcGIS</div></article>
+    <article class="pj" data-cat="research"><div class="tags"><span class="tag ">Academic</span></div><h3>LiDAR software comparison</h3><div class="who">Internship · IIST Thiruvananthapuram · 2022</div><details><summary>What I did</summary><ul><li>A comparative analysis of automated and semi-automated software performance on LiDAR data, and its visualisation.</li></ul></details><div class="stack">LiDAR processing tools</div></article>
+    <article class="pj" data-cat="research"><div class="tags"><span class="tag ">Academic</span></div><h3>Biometric e-voting system</h3><div class="who">B.Tech project · Anna University · 2021</div><details><summary>What I did</summary><ul><li>A web application for voting with biometric checks to reduce fake votes.</li></ul></details><div class="stack">HTML · CSS · JavaScript · Bootstrap</div></article>
+  </div>
 </div></section>
 
 <section class="band" id="credentials"><div class="wrap two">
@@ -284,42 +303,18 @@ footer a{color:#e8f3f1}
 
 <script>
 {
-const skills=[
- ["GE Smallworld",[["Electric Office",1],["EO Web",1],["PNI",1],["GSS",0],["Design Manager",0],["Job Server and STM",0],["Data modelling",1],["State models and quality routines",0],["Smallworld administration",0]]],
- ["Programming",[["Magik",1],["Python",1],["JavaScript",0],["HTML and CSS",0],["SQL",0]]],
- ["Data and migration",[["FME",1],["PostgreSQL",0],["VMDS",1]]],
- ["GIS platforms",[["ArcGIS",0],["QGIS",0],["Google Earth Engine",0],["ERDAS Imagine",0]]],
- ["Cloud and containers",[["Docker basics",0],["Kubernetes basics",0]]],
- ["Ways of working",[["Agile",0]]]];
-document.getElementById('skillList').innerHTML=skills.map(([g,l])=>`<div class="srow"><h3>${g}</h3><div class="chips">${l.map(([n,k])=>`<span class="chip">${n}</span>`).join('')}</div></div>`).join('');
+// Skills and projects are written in the HTML above, so edit them there.
+const text=(el,sel)=>el.querySelector(sel).innerHTML;
+const all=(el,sel)=>[...el.querySelectorAll(sel)];
+const skills=all(document,'#skillList .srow').map(r=>[text(r,'h3'),all(r,'.chip').map(c=>c.innerHTML)]);
+const cards=all(document,'#grid .pj');
+const P=cards.map(c=>({t:text(c,'h3'),who:text(c,'.who'),stack:text(c,'.stack'),cat:c.dataset.cat.split(' '),pts:all(c,'li').map(l=>l.innerHTML)}));
 
-const P=[
- {t:"Electric Office Web upgrade, 4.x to 5.x",who:"GED · electric utility",cat:["electric","web"],
-  pts:["Set up Smallworld GNM Electric Office Web for a data model upgrade from version 4.x to 5.x.","Brought GED's custom tools into the web app and built custom redlining and task management.","Enhanced the sketching table: approval, acceptance and rejection notifications, link sharing on rejection, clear sketch, undo and redo, and built-in approver details.","Added SAP consumer validation when a sketch is submitted.","Built a broadcasting tool that messages all active web users.","Added tooltips when hovering over electrical objects, and a measurement tool.","Built a circuit-based tracing report and a consumer-mapped summary tool on the web."],stack:"EO Web · Magik · JavaScript · SAP integration"},
- {t:"GNM Electric 5.3.6 data model",who:"CPDL · power distribution utility",cat:["electric"],
-  pts:["Implemented the GNM Electric v5.3.6 data model for the client's requirements.","Set up a Windows server with a new database, loaded data and integrated custom products.","Configured Job Server and STM Server for data capture.","Worked on state models, quality routines, collections, translations, layouts and annotations.","Set up user authorisation and new unit types."],stack:"Electric Office · Magik · VMDS"},
- {t:"PNI data migration importers",who:"MTN, via Kropmann · telecom",cat:["telecom","migration"],
-  pts:["Built a Shapefile importer that loads PNI data into Smallworld with location and data checks.","Built an Excel importer that reads and validates each column before loading.","Handled administration: case changes, dynamic enumerators and specifications."],stack:"PNI · Magik"},
- {t:"Airtel AOGIS",who:"Airtel, via IBM · telecom",cat:["telecom"],
-  pts:["Wrote Magik scripts to fix recurring network data issues: low-level connectivity, RME templates, bad catalogue entries, duplicate underground routes and routes that are not continuous."],stack:"PNI · Magik"},
- {t:"NTL data export",who:"TNB (Tenaga Nasional Berhad), Malaysia · electric utility",cat:["electric"],
-  pts:["Designed a module that exports non-technical loss (NTL) data based on input files.","Identifies, processes and exports the right datasets from predefined configurations, speeding up extraction."],stack:"Electric Office · Magik"},
- {t:"Advanced metering interface",who:"TNB (Tenaga Nasional Berhad), Malaysia · electric utility",cat:["electric"],
-  pts:["Redesigned and extended the Smallworld GUI to meet the client's advanced metering requirements.","Made the tools easier to use and more accessible for operators."],stack:"Magik · Smallworld GUI"},
- {t:"Smallworld to ArcGIS migration product",who:"RedPlanet in-house product",cat:["migration","electric"],feat:1,
-  pts:["Built the migration engine and GUI that move electric utility data from GE Smallworld to Esri ArcGIS.","Used FME for transformation and PostgreSQL for staging, automating the process and cutting manual rework.","Kept data accurate across both systems so utilities can run them side by side or switch over."],stack:"Magik · FME · PostgreSQL · ArcGIS"},
- {t:"Drought prediction with ARIMA",who:"M.Tech project · University of Madras · 2022–23",cat:["research"],
-  pts:["Built a model that predicts drought events from historical rainfall data using ARIMA forecasting.","Case study of Vellore district for early warning systems."],stack:"Python · ERDAS Imagine · ArcGIS"},
- {t:"LiDAR software comparison",who:"Internship · IIST Thiruvananthapuram · 2022",cat:["research"],
-  pts:["A comparative analysis of automated and semi-automated software performance on LiDAR data, and its visualisation."],stack:"LiDAR processing tools"},
- {t:"Biometric e-voting system",who:"B.Tech project · Anna University · 2021",cat:["research"],
-  pts:["A web application for voting with biometric checks to reduce fake votes."],stack:"HTML · CSS · JavaScript · Bootstrap"}];
 const F=[["all","All"],["electric","Electric"],["telecom","Telecom"],["migration","Migration"],["web","Web"],["research","Academic"]];
-const tagName={electric:"Electric",telecom:"Telecom",migration:"Migration",web:"Web",research:"Academic"};
-const fEl=document.getElementById('filters'),gEl=document.getElementById('grid');
+const fEl=document.getElementById('filters');
 let cur="all";
-const card=p=>`<article class="pj${p.feat&&cur==='all'?' feat':''}"><div class="tags">${p.cat.map(c=>`<span class="tag ${c==='electric'?'e':c==='telecom'?'t':''}">${tagName[c]}</span>`).join('')}</div><h3>${p.t}</h3><div class="who">${p.who}</div>${p.feat?`<ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<details><summary>What I did</summary><ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}<div class="stack">${p.stack}</div></article>`;
-const render=()=>{fEl.innerHTML=F.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l}</button>`).join('');gEl.innerHTML=P.filter(p=>cur==='all'||p.cat.includes(cur)).map(card).join('')};
+const render=()=>{fEl.innerHTML=F.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l}</button>`).join('');
+ cards.forEach(c=>{c.hidden=cur!=='all'&&!c.dataset.cat.split(' ').includes(cur);c.classList.toggle('feat','feat' in c.dataset&&cur==='all');const d=c.querySelector('details');if(d)d.open=false})};
 fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;render()});
 render();
 
@@ -335,7 +330,7 @@ document.getElementById('cvBody').innerHTML=`<h1>Ajaykumar R</h1><p class="sub">
 <h4>Summary</h4><p>GIS developer with 3+ years on GE Smallworld for electric and telecom networks: Electric Office and EO Web, PNI data migration, Magik development and a Smallworld-to-ArcGIS migration engine.</p>
 <h4>Experience</h4><div class="it"><b>Consultant, RedPlanet Spatial Solutions, Chennai</b><small>Aug 2023 – present</small></div>
 <div class="it"><b>Intern, Indian Institute of Space Science and Technology</b><small>Jul – Aug 2022 · Comparative analysis of LiDAR processing software</small></div>
-<h4>Skills</h4>${skills.map(([g,l])=>`<p><b>${g}:</b> ${l.map(x=>x[0]).join(', ')}</p>`).join('')}
+<h4>Skills</h4>${skills.map(([g,l])=>`<p><b>${g}:</b> ${l.join(', ')}</p>`).join('')}
 <h4>Projects</h4>${P.filter(x=>!x.cat.includes('research')).map(x=>`<div class="it"><b>${x.t}</b><small>${x.who} · ${x.stack}</small><ul>${x.pts.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('')}
 <h4>Education</h4><div class="it"><b>M.Tech, Geoinformatics – University of Madras</b><small>2021 – 2023 · First class with distinction</small></div><div class="it"><b>B.Tech, Information Technology – Anna University, BIT Campus</b><small>2017 – 2021 · First class</small></div>
 <h4>Academic projects</h4>${P.filter(x=>x.cat.includes('research')).map(x=>`<div class="it"><b>${x.t}</b><small>${x.who}</small></div>`).join('')}
