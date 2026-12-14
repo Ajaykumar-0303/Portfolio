@@ -1,5 +1,12 @@
 {
   "version": 1,
-  "include": ["/", "/index.html", "/Ajaykumar_R_Resume.pdf", "/fithub", "/fithub/*"],
+  "include": [
+    "/",
+    "/index.html",
+    "/Ajaykumar_R_Resume.pdf",
+    "/fithub",
+    "/fithub/*",
+    "/stats/api/*"
+  ],
   "exclude": []
 }
