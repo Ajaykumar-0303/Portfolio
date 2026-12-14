@@ -18,10 +18,11 @@
     const q = new URLSearchParams();
     if ($("#bots").checked) q.set("bots", "1");
     if ($("#tagFilter").value) q.set("tag", $("#tagFilter").value);
-    const res = await fetch("/stats/api/visits?" + q, { headers: { accept: "application/json" } });
+    let res, d = {};
+    try { res = await fetch("/stats/api/visits?" + q, { headers: { accept: "application/json" } }); d = await res.json().catch(() => ({})); }
+    catch { return fail("Can't reach the server. Check your internet and refresh."); }
     if (res.status === 401) { showLogin(); return; }
-    const d = await res.json().catch(() => ({}));
-    if (!res.ok) { $("#err").textContent = d.error || "Could not load visits."; return; }
+    if (!res.ok) return fail(d.error || `Server error (${res.status}). The portfolio's FITHUB service binding may be missing: Cloudflare > ajaykumar > Settings > Bindings.`);
     $("#err").textContent = "";
     $("#login").hidden = true; $("#main").hidden = false;
     render(d);
@@ -127,12 +128,13 @@
   });
   showIgnore();
 
+  function fail(m) { $("#main").hidden = true; $("#login").hidden = false; $("#loginMsg").textContent = m; }
   function showLogin() { $("#main").hidden = true; $("#login").hidden = false; $("#who").focus(); }
   $("#loginForm").addEventListener("submit", async (e) => {
     e.preventDefault(); $("#loginMsg").textContent = "";
     const res = await fetch("/stats/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ user: $("#who").value, password: $("#pw").value }) });
     const d = await res.json().catch(() => ({}));
-    if (!res.ok) { $("#loginMsg").textContent = d.error || "Could not log in."; return; }
+    if (!res.ok) { $("#loginMsg").textContent = d.error || `Could not log in (server error ${res.status}). The FITHUB service binding may be missing.`; return; }
     $("#pw").value = ""; load();
   });
   $("#logout").addEventListener("click", async () => { await fetch("/stats/api/logout", { method: "POST" }).catch(() => {}); showLogin(); });

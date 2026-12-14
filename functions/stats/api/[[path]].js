@@ -8,7 +8,12 @@ const json = (data, status = 200, headers = {}) =>
 const cookie = (val, maxAge) => `${COOKIE}=${val}; Path=/stats; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
 const token = (request) => { const m = (request.headers.get("cookie") || "").match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`)); return m ? m[1] : ""; };
 
-export async function onRequest({ request, env }) {
+export async function onRequest(ctx) {
+  try { return await handle(ctx); }
+  catch (e) { console.log("stats api error", String((e && e.stack) || e)); return json({ error: "Server error: " + String((e && e.message) || e).slice(0, 160) }, 500); }
+}
+
+async function handle({ request, env }) {
   if (!env.FITHUB) return json({ error: "Not set up yet: add the FITHUB service binding to this Pages project." }, 503);
   const path = new URL(request.url).pathname.replace(/^\/stats\/api/, "");
   const site = request.headers.get("sec-fetch-site");
