@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/", "/index.html", "/Ajaykumar_R_Resume.pdf", "/fithub", "/fithub/*"],
+  "exclude": []
+}
