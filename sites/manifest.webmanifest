@@ -1,0 +1,15 @@
+{
+  "name": "Ajaykumar's sites",
+  "short_name": "My sites",
+  "description": "Portfolio, stats, FitHub and gold tracker in one app.",
+  "start_url": "/sites/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f3138",
+  "theme_color": "#0f3138",
+  "icons": [
+    {"src": "/sites/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/sites/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/sites/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
