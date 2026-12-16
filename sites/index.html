@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f3138">
+<title>My sites · Ajaykumar R</title>
+<meta name="description" content="Portfolio, visitor stats, FitHub and the gold tracker, all in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,700;100,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6f4,#0c1d21);--panel:light-dark(#ffffff,#13292e);--ink:light-dark(#10262b,#e6efed);--muted:light-dark(#4b6267,#9db3b2);
+--line:light-dark(#d5e0dd,#24414a);--chip:light-dark(#e6efec,#1b363c);--deep:#0f3138;--cyan:light-dark(#127f8c,#3cc6d3)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{background:linear-gradient(160deg,#0b272d 0%,#0f3138 55%,#164249 100%);color:#fff;padding:calc(34px + env(safe-area-inset-top)) 20px 70px;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 260px at 88% 0%,rgba(60,198,211,.28),transparent 70%),radial-gradient(420px 220px at 0% 100%,rgba(214,47,53,.18),transparent 70%)}
+.wrap{max-width:1040px;margin:0 auto;position:relative}
+.eyebrow{font:600 12px/1 "IBM Plex Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8fd8df}
+h1{font:700 clamp(30px,6vw,46px)/1.08 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:12px 0 10px}
+.lead{margin:0;max-width:560px;color:#c9dcdc;font-size:17px}
+main{max-width:1040px;margin:-44px auto 0;padding:0 20px calc(48px + env(safe-area-inset-bottom));position:relative}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(10,30,35,.05),0 14px 34px -18px rgba(10,40,48,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 2px 4px rgba(10,30,35,.06),0 26px 46px -18px rgba(10,40,48,.5)}
+.card:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.banner{height:150px;position:relative;display:grid;place-items:center;overflow:hidden;color:#fff}
+.banner svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.banner .ico{position:relative;width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:32px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .3s}
+.card:hover .ico{transform:scale(1.08) rotate(-3deg)}
+.badge{position:absolute;top:14px;right:14px;font:600 11.5px/1 "IBM Plex Sans",sans-serif;letter-spacing:.05em;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.28);color:#fff;backdrop-filter:blur(6px)}
+.b-portfolio{background:linear-gradient(135deg,#0f3138,#127f8c)}
+.b-stats{background:linear-gradient(135deg,#1e2a6b,#4f6df0)}
+.b-fithub{background:linear-gradient(135deg,#8a6fe3,#f6a58a)}
+.b-gold{background:linear-gradient(135deg,#8a5a00,#f2b632)}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+h2{font:700 22px/1.15 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.01em;margin:0}
+.tag{margin:0;color:var(--muted);font-size:15px}
+.facts{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{font-size:12.5px;font-weight:500;background:var(--chip);color:var(--ink);padding:5px 11px;border-radius:99px}
+.open{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:space-between;font-weight:600;color:var(--cyan)}
+.open .arr{width:34px;height:34px;border-radius:50%;background:var(--chip);display:grid;place-items:center;transition:transform .25s,background .25s}
+.card:hover .arr{transform:translateX(4px);background:var(--cyan);color:#fff}
+.note{margin:26px 0 0;text-align:center;color:var(--muted);font-size:13.5px}
+@media (prefers-reduced-motion:reduce){.card,.card *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Ajaykumar R</div>
+  <h1>My sites</h1>
+  <p class="lead">Everything I run, in one place. Tap a card to open it.</p>
+</div></header>
+<main>
+  <div class="grid">
+
+    <a class="card" href="/" aria-label="Open the portfolio">
+      <div class="banner b-portfolio">
+        <svg class="bg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2"><path d="M-10 110 L90 110 L120 70 L210 70 L240 110 L410 110"/><path d="M60 150 L60 110"/><path d="M300 110 L300 40 L410 40"/></g><g fill="#fff"><circle cx="120" cy="70" r="5"/><circle cx="210" cy="70" r="5"/><circle cx="300" cy="40" r="5"/><circle cx="90" cy="110" r="4"/></g></svg>
+        <span class="badge">Public</span><div class="ico" aria-hidden="true">🗺️</div>
+      </div>
+      <div class="body">
+        <h2>Portfolio</h2>
+        <p class="tag">GIS developer and consultant, building on GE Smallworld.</p>
+        <ul class="facts"><li>Smallworld &amp; Magik</li><li>Electric Office</li><li>ArcGIS migration</li><li>Resume (PDF)</li></ul>
+        <div class="open"><span>Open portfolio</span><span class="arr" aria-hidden="true">→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="/stats/" aria-label="Open the visitor stats">
+      <div class="banner b-stats">
+        <svg class="bg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="rgba(255,255,255,.22)"><rect x="40" y="90" width="26" height="60" rx="5"/><rect x="82" y="64" width="26" height="86" rx="5"/><rect x="124" y="78" width="26" height="72" rx="5"/><rect x="250" y="50" width="26" height="100" rx="5"/><rect x="292" y="72" width="26" height="78" rx="5"/><rect x="334" y="34" width="26" height="116" rx="5"/></g><path d="M20 120 C90 80 130 100 200 60 S320 30 390 20" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="badge">🔒 Private</span><div class="ico" aria-hidden="true">📊</div>
+      </div>
+      <div class="body">
+        <h2>Stats</h2>
+        <p class="tag">Who visits the portfolio, and where from.</p>
+        <ul class="facts"><li>Page views</li><li>Resume downloads</li><li>Cities &amp; devices</li><li>Same sign-in as FitHub</li></ul>
+        <div class="open"><span>Open stats</span><span class="arr" aria-hidden="true">→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="/fithub/" aria-label="Open FitHub">
+      <div class="banner b-fithub">
+        <svg class="bg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.4)" stroke-width="8" stroke-linecap="round"><path d="M40 112 L110 112"/><path d="M46 92 L46 132"/><path d="M104 92 L104 132"/><path d="M290 36 L360 36"/><path d="M296 18 L296 54"/><path d="M354 18 L354 54"/></g><circle cx="330" cy="120" r="34" fill="rgba(255,255,255,.14)"/><circle cx="70" cy="34" r="22" fill="rgba(255,255,255,.14)"/></svg>
+        <span class="badge">🔒 Private</span><div class="ico" aria-hidden="true">💪</div>
+      </div>
+      <div class="body">
+        <h2>FitHub</h2>
+        <p class="tag">Gym and food tracker for Ajay and Aishu.</p>
+        <ul class="facts"><li>Workout plans</li><li>Calories burned</li><li>Food &amp; water</li><li>Body log</li></ul>
+        <div class="open"><span>Open FitHub</span><span class="arr" aria-hidden="true">→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://gold-tracker.rsajaykumar33.workers.dev/" aria-label="Open the gold tracker">
+      <div class="banner b-gold">
+        <svg class="bg" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="rgba(255,255,255,.22)"><path d="M40 130 L72 92 L132 92 L164 130Z"/><path d="M250 60 L274 32 L322 32 L346 60Z"/></g><path d="M16 128 L90 96 L150 110 L230 62 L300 74 L390 24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="badge">Live</span><div class="ico" aria-hidden="true">🪙</div>
+      </div>
+      <div class="body">
+        <h2>Gold tracker</h2>
+        <p class="tag">Today's gold rate in Chennai, saved four times a day.</p>
+        <ul class="facts"><li>24K · 22K · 18K</li><li>Live world price</li><li>Forecast</li><li>Calculator</li></ul>
+        <div class="open"><span>Open gold tracker</span><span class="arr" aria-hidden="true">→</span></div>
+      </div>
+    </a>
+
+  </div>
+  <p class="note">🔒 Private sites ask you to sign in with the same username and password.</p>
+</main>
+</body>
+</html>
