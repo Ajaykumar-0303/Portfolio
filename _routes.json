@@ -8,7 +8,9 @@
     "/fithub/*",
     "/stats/api/*",
     "/gold-tracker",
-    "/gold-tracker/*"
+    "/gold-tracker/*",
+    "/money",
+    "/money/*"
   ],
   "exclude": []
 }
