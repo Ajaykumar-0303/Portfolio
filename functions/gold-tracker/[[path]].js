@@ -21,6 +21,7 @@ async function handle(request, env) {
   if (!env.FITHUB) return json({ error: "Not set up yet: the FITHUB service binding is missing." }, 503);
   const path = url.pathname.slice(BASE.length) || "/";
 
+  if (path === "/health") return json({ gold_binding: !!env.GOLD, fithub_binding: !!env.FITHUB });
   if (path === "/login" && request.method === "POST") {
     const site = request.headers.get("sec-fetch-site");
     if (site && site !== "same-origin") return json({ error: "Blocked." }, 403);
