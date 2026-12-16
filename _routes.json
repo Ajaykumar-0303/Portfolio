@@ -6,7 +6,9 @@
     "/Ajaykumar_R_Resume.pdf",
     "/fithub",
     "/fithub/*",
-    "/stats/api/*"
+    "/stats/api/*",
+    "/gold-tracker",
+    "/gold-tracker/*"
   ],
   "exclude": []
 }
