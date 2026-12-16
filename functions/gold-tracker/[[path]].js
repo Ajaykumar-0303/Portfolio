@@ -38,7 +38,10 @@ async function handle(request, env) {
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "Not allowed." }, 405);
   if (path !== "/" && path !== "/index.html" && path !== "/api/rates") return json({ error: "Not found." }, 404);
 
-  const res = await fetch(new URL(path === "/index.html" ? "/" : path, ORIGIN).toString(), { headers: { accept: request.headers.get("accept") || "*/*" } });
+  // Uses the GOLD service binding when set (lets the Worker's public workers.dev address stay switched off).
+  const target = new URL(path === "/index.html" ? "/" : path, ORIGIN).toString();
+  const init = { headers: { accept: request.headers.get("accept") || "*/*" } };
+  const res = env.GOLD ? await env.GOLD.fetch(target, init) : await fetch(target, init);
   const h = new Headers(res.headers);
   h.set("cache-control", "private, no-store"); h.set("x-robots-tag", "noindex, nofollow"); h.delete("set-cookie");
   if ((h.get("content-type") || "").includes("text/html")) {
