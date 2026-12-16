@@ -4,6 +4,7 @@
 const ORIGIN = "https://gold-tracker.rsajaykumar33.workers.dev";
 const BASE = "/gold-tracker";
 const COOKIE = "pf_gold";
+const BACK = '<a id="hub-back" href="/sites/" aria-label="Back to my sites">‹ Sites</a><style>#hub-back{display:none}@media (display-mode: standalone){#hub-back{display:block;position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483000;padding:9px 14px;border-radius:99px;background:#0f3138;color:#fff;font:600 13px/1 system-ui,-apple-system,sans-serif;text-decoration:none;opacity:.92;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}}</style>';
 const cookie = (val, maxAge) => `${COOKIE}=${val}; Path=${BASE}; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
 const token = (request) => { const m = (request.headers.get("cookie") || "").match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`)); return m ? m[1] : ""; };
 const json = (data, status = 200, headers = {}) =>
@@ -47,6 +48,7 @@ async function handle(request, env) {
   if ((h.get("content-type") || "").includes("text/html")) {
     let html = await res.text();
     html = html.split('getJSON("/api/rates")').join(`getJSON("${BASE}/api/rates")`);
+    html = html.replace("</body>", BACK + "</body>");
     h.delete("content-length");
     return new Response(html, { status: res.status, headers: h });
   }
